@@ -477,3 +477,30 @@ nav li{position:relative}
 .qnav{flex-wrap:wrap;align-items:center}
 .qnav .skip{border:0;background:none;box-shadow:none;text-decoration:underline;color:var(--muted);padding:10px 6px;font-weight:500;margin-left:auto}
 .qnav .skip+.next{margin-left:0}
+
+/* rappel-cta */
+.rappel{background:var(--green);color:#fff;padding-block:clamp(44px,6vw,76px)}
+.rappel .eyebrow{color:var(--oak)}
+.rp-in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.rappel h2{color:#fff;margin:10px 0 12px}
+.rp-sub{font-size:1.15rem;color:#D5DED7;max-width:46ch}
+.rp-form{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.rp-form label{display:grid;gap:6px;font-weight:600;font-size:1rem;color:#fff}
+.rp-form input{font:inherit;font-size:1.15rem;padding:15px 16px;border-radius:14px;border:2px solid transparent;background:#fff;color:var(--ink);min-height:56px;width:100%}
+.rp-form input:focus{outline:none;border-color:var(--oak)}
+.rp-form input[aria-invalid=true]{border-color:#E07A5F}
+.rp-go{grid-column:1/-1;font-size:1.15rem;min-height:60px;margin:0}
+.rp-hp{position:absolute;left:-9999px}
+.rp-msg{grid-column:1/-1;font-size:1.05rem;min-height:1.2em}
+.rp-msg.ok{background:#fff;color:var(--green);border-radius:14px;padding:16px 18px;font-weight:600}
+.rp-msg.err{color:#F2B8A8}
+.rp-r{display:grid;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:clamp(20px,3vw,30px)}
+.rp-or{font-weight:700;font-size:1.1rem}
+.rp-big{display:flex;align-items:center;gap:16px;background:#fff;color:var(--ink);text-decoration:none;border-radius:16px;padding:16px 18px;font-size:1.35rem;font-weight:700;transition:transform .2s}
+.rp-big small{display:block;font-size:.85rem;font-weight:600;color:var(--muted)}
+.rp-big:hover{transform:translateY(-2px)}
+.rp-ic{width:48px;height:48px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-size:1.4rem;flex:none}
+.rp-wa .rp-ic{background:#DDF3E4}
+.rp-more{color:#fff;font-weight:600;font-size:1.02rem}
+.rp-h{color:#B7C2BA;font-size:.95rem}
+@media(max-width:900px){.rp-in{grid-template-columns:1fr}.rp-form{grid-template-columns:1fr}}
