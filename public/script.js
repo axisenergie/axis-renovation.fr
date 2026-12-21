@@ -184,12 +184,12 @@
 
 /* rappel-cta */
 (function(){var fs=document.querySelectorAll('.rp-form');[].forEach.call(fs,function(f){f.addEventListener('submit',function(e){e.preventDefault();
-var p=f.prenom,t=f.tel,m=f.querySelector('.rp-msg'),b=f.querySelector('.rp-go'),ok=true;
-p.removeAttribute('aria-invalid');t.removeAttribute('aria-invalid');m.className='rp-msg';
-if(!p.value.trim()){p.setAttribute('aria-invalid','true');ok=false}
+var p=f.prenom,n=f.nom,t=f.tel,v=f.ville,m=f.querySelector('.rp-msg'),b=f.querySelector('.rp-go'),ok=true;
+[p,n,t,v].forEach(function(x){x.removeAttribute('aria-invalid')});m.className='rp-msg';
+[p,n,v].forEach(function(x){if(!x.value.trim()){x.setAttribute('aria-invalid','true');ok=false}});
 var digits=t.value.replace(/\D/g,'');if(digits.length<10){t.setAttribute('aria-invalid','true');ok=false}
-if(!ok){m.className='rp-msg err';m.textContent='Merci d\'indiquer votre prénom et un numéro de téléphone valide.';return}
+if(!ok){m.className='rp-msg err';m.textContent='Merci de remplir les 4 cases (avec un numéro de téléphone valide).';return}
 if(f.botcheck.checked)return;b.disabled=true;b.textContent='Envoi en cours…';
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'fa22ba99-3326-4726-bbdf-8ef8ce21c6e9',subject:'À RAPPELER - '+p.value.trim()+' '+t.value.trim()+' ('+f.getAttribute('data-sujet')+')',from_name:'Site AXIS Rénovation',prenom:p.value.trim(),telephone:t.value.trim(),projet:f.getAttribute('data-sujet'),page:location.href,botcheck:''})})
-.then(function(r){return r.json()}).then(function(j){if(j&&j.success){f.querySelectorAll('label,.rp-go').forEach(function(x){x.style.display='none'});m.className='rp-msg ok';m.textContent='Merci '+p.value.trim()+' ! Votre demande est bien reçue, nous vous rappelons très vite.'}else{throw 0}})
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'fa22ba99-3326-4726-bbdf-8ef8ce21c6e9',subject:'À RAPPELER - '+n.value.trim().toUpperCase()+' '+p.value.trim()+' - '+v.value.trim()+' - '+t.value.trim()+' ('+f.getAttribute('data-sujet')+')',from_name:'Site AXIS Rénovation',nom:n.value.trim(),prenom:p.value.trim(),telephone:t.value.trim(),ville:v.value.trim(),projet:f.getAttribute('data-sujet'),page:location.href,botcheck:''})})
+.then(function(r){return r.json()}).then(function(j){if(j&&j.success){f.querySelectorAll('label,.rp-go').forEach(function(x){x.style.display='none'});m.className='rp-msg ok';m.textContent='Merci '+p.value.trim()+' '+n.value.trim()+' ! Votre demande est bien reçue, nous vous rappelons très vite.'}else{throw 0}})
 .catch(function(){b.disabled=false;b.textContent='Être rappelé gratuitement';m.className='rp-msg err';m.textContent='Petit souci d\'envoi. Appelez-nous directement au 06 51 96 37 88.'})})})})();

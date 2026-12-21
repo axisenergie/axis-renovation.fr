@@ -7,24 +7,27 @@ def block(sujet):
     s = html.escape(sujet, quote=True)
     return (f'<section class="rappel" id="rappel"><div class="wrap"><div class="rp-in">'
             f'<div class="rp-l"><span class="eyebrow">{s}</span><h2>Parlons de votre projet</h2>'
-            '<p class="rp-sub">Le plus simple : laissez votre prénom et votre numéro, <strong>nous vous rappelons</strong>. C\'est gratuit et sans engagement.</p>'
+            '<p class="rp-sub">Le plus simple : laissez vos coordonnées, <strong>nous vous rappelons</strong>. C\'est gratuit et sans engagement.</p>'
             f'<form class="rp-form" data-sujet="{s}" novalidate>'
-            '<label>Votre prénom<input name="prenom" autocomplete="given-name" required></label>'
-            '<label>Votre téléphone<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>'
+            '<label>Nom<input name="nom" autocomplete="family-name" required></label>'
+            '<label>Prénom<input name="prenom" autocomplete="given-name" required></label>'
+            '<label>Téléphone<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>'
+            '<label>Ville<input name="ville" autocomplete="address-level2" placeholder="Ex. : Vienne" required></label>'
             '<input type="checkbox" name="botcheck" class="rp-hp" tabindex="-1" aria-hidden="true">'
             '<button type="submit" class="btn oak rp-go">Être rappelé gratuitement</button>'
             '<p class="rp-msg" role="status" aria-live="polite"></p></form></div>'
             '<div class="rp-r"><p class="rp-or">Vous préférez nous joindre directement ?</p>'
             '<a class="rp-big" href="tel:+33651963788"><span class="rp-ic" aria-hidden="true">📞</span><span><small>Appelez-nous</small>06 51 96 37 88</span></a>'
             '<a class="rp-big rp-wa" href="https://wa.me/33651963788" target="_blank" rel="noopener"><span class="rp-ic" aria-hidden="true">💬</span><span><small>Écrivez-nous sur</small>WhatsApp</span></a>'
-            '<a class="rp-more" href="#projet">Ou décrivez votre projet en détail (30 secondes) →</a>'
+            '<a class="rp-big rp-write" href="#projet"><span class="rp-ic" aria-hidden="true">✍️</span><span><small>Pas envie d\'être appelé ?</small>Décrire mon projet par écrit<em>En 30 secondes, nous vous répondons par le moyen de votre choix.</em></span></a>'
             '<p class="rp-h">Du lundi au samedi, de 8h à 18h</p></div></div></div></section>')
 
 n = 0
 for f in sorted(glob.glob("*.html")):
     if f in SKIP: continue
     s = open(f, encoding="utf-8").read()
-    if 'id="rappel"' in s or 'id="projet"' not in s: continue
+    s = re.sub(r'\n?<section class="rappel" id="rappel">.*?</section>', '', s, flags=re.S)
+    if 'id="projet"' not in s: continue
     i = s.find('<section><div class="wrap grid2">')
     if i < 0: continue
     j = s.find("</section>", i) + len("</section>")
@@ -41,7 +44,7 @@ CSS = """
 .rp-in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
 .rappel h2{color:var(--ink);margin:10px 0 12px}
 .rp-sub{font-size:1.15rem;color:var(--muted);max-width:46ch}
-.rp-form{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.rp-form{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:end}
 .rp-form label{display:grid;gap:6px;font-weight:600;font-size:1rem;color:var(--ink)}
 .rp-form input{font:inherit;font-size:1.15rem;padding:15px 16px;border-radius:14px;border:2px solid #C9CFC4;background:#fff;color:var(--ink);min-height:56px;width:100%}
 .rp-form input:focus{outline:none;border-color:var(--oak)}
@@ -58,7 +61,7 @@ CSS = """
 .rp-big:hover{transform:translateY(-2px)}
 .rp-ic{width:48px;height:48px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-size:1.4rem;flex:none}
 .rp-wa .rp-ic{background:#DDF3E4}
-.rp-more{color:#fff;font-weight:600;font-size:1.02rem}
+.rp-write{background:var(--oak);color:#1B1408;border:2px solid var(--oak);margin-top:6px}.rp-write small{color:#4A3415}.rp-write .rp-ic{background:#F3E6D2}.rp-write em{display:block;font-style:normal;font-weight:500;font-size:.92rem;color:#3A2A12;margin-top:4px;line-height:1.35}
 .rp-h{color:#B7C2BA;font-size:.95rem}
 @media(max-width:900px){.rp-in{grid-template-columns:1fr}.rp-form{grid-template-columns:1fr}}
 """
@@ -70,17 +73,18 @@ with open("style.css", "w", encoding="utf-8") as fh: fh.write(c + CSS)
 JS = r"""
 /* rappel-cta */
 (function(){var fs=document.querySelectorAll('.rp-form');[].forEach.call(fs,function(f){f.addEventListener('submit',function(e){e.preventDefault();
-var p=f.prenom,t=f.tel,m=f.querySelector('.rp-msg'),b=f.querySelector('.rp-go'),ok=true;
-p.removeAttribute('aria-invalid');t.removeAttribute('aria-invalid');m.className='rp-msg';
-if(!p.value.trim()){p.setAttribute('aria-invalid','true');ok=false}
+var p=f.prenom,n=f.nom,t=f.tel,v=f.ville,m=f.querySelector('.rp-msg'),b=f.querySelector('.rp-go'),ok=true;
+[p,n,t,v].forEach(function(x){x.removeAttribute('aria-invalid')});m.className='rp-msg';
+[p,n,v].forEach(function(x){if(!x.value.trim()){x.setAttribute('aria-invalid','true');ok=false}});
 var digits=t.value.replace(/\D/g,'');if(digits.length<10){t.setAttribute('aria-invalid','true');ok=false}
-if(!ok){m.className='rp-msg err';m.textContent='Merci d\'indiquer votre prénom et un numéro de téléphone valide.';return}
+if(!ok){m.className='rp-msg err';m.textContent='Merci de remplir les 4 cases (avec un numéro de téléphone valide).';return}
 if(f.botcheck.checked)return;b.disabled=true;b.textContent='Envoi en cours…';
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'fa22ba99-3326-4726-bbdf-8ef8ce21c6e9',subject:'À RAPPELER - '+p.value.trim()+' '+t.value.trim()+' ('+f.getAttribute('data-sujet')+')',from_name:'Site AXIS Rénovation',prenom:p.value.trim(),telephone:t.value.trim(),projet:f.getAttribute('data-sujet'),page:location.href,botcheck:''})})
-.then(function(r){return r.json()}).then(function(j){if(j&&j.success){f.querySelectorAll('label,.rp-go').forEach(function(x){x.style.display='none'});m.className='rp-msg ok';m.textContent='Merci '+p.value.trim()+' ! Votre demande est bien reçue, nous vous rappelons très vite.'}else{throw 0}})
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'fa22ba99-3326-4726-bbdf-8ef8ce21c6e9',subject:'À RAPPELER - '+n.value.trim().toUpperCase()+' '+p.value.trim()+' - '+v.value.trim()+' - '+t.value.trim()+' ('+f.getAttribute('data-sujet')+')',from_name:'Site AXIS Rénovation',nom:n.value.trim(),prenom:p.value.trim(),telephone:t.value.trim(),ville:v.value.trim(),projet:f.getAttribute('data-sujet'),page:location.href,botcheck:''})})
+.then(function(r){return r.json()}).then(function(j){if(j&&j.success){f.querySelectorAll('label,.rp-go').forEach(function(x){x.style.display='none'});m.className='rp-msg ok';m.textContent='Merci '+p.value.trim()+' '+n.value.trim()+' ! Votre demande est bien reçue, nous vous rappelons très vite.'}else{throw 0}})
 .catch(function(){b.disabled=false;b.textContent='Être rappelé gratuitement';m.className='rp-msg err';m.textContent='Petit souci d\'envoi. Appelez-nous directement au 06 51 96 37 88.'})})})})();
 """
 j = open("script.js", encoding="utf-8").read()
-if "/* rappel-cta */" not in j:
-    with open("script.js", "a", encoding="utf-8") as fh: fh.write(JS)
+k = j.find("\n/* rappel-cta */")
+if k >= 0: j = j[:k]
+with open("script.js", "w", encoding="utf-8") as fh: fh.write(j + JS)
 print("ok, bloc ajouté sur", n, "pages")
