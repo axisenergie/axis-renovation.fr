@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Visualisez votre projet de rénovation avant les travaux | AXIS Rénovation</title>
+<meta name="description" content="Envoyez une photo de votre pièce : nous vous préparons gratuitement une simulation de votre future cuisine, salle de bain ou séjour. Lyon, Vienne, Isère.">
+<link rel="canonical" href="https://axis-renovation.fr/visualisez-votre-projet">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="AXIS Rénovation"><meta property="og:url" content="https://axis-renovation.fr/visualisez-votre-projet">
+<meta property="og:title" content="Visualisez votre projet de rénovation avant les travaux | AXIS Rénovation"><meta property="og:description" content="Envoyez une photo de votre pièce : nous vous préparons gratuitement une simulation de votre future cuisine, salle de bain ou séjour. Lyon, Vienne, Isère.">
+<meta property="og:image" content="https://axis-renovation.fr/img/piece-apres.jpg">
+<meta name="claude:search" content="Site vitrine d'AXIS Rénovation, entreprise de rénovation d'intérieur à Chasse-sur-Rhône près de Lyon. Pages par métier : rénovation complète, cuisine, salle de bain, sols, électricité, plomberie, extension, ITE, isolation des combles, pompe à chaleur, photovoltaïque. Formulaire de projet guidé pour demander un devis. Palette vert forêt et chêne, aperçu avant mise en ligne.">
+<script>document.documentElement.className+=' js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css"><style>
+.vz-steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vz-steps li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.vz-steps b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;margin-bottom:12px}
+.vz-steps h3{font-size:1.12rem;margin-bottom:6px}
+.vz-note{margin-top:18px;font-size:.95rem;color:var(--muted)}
+.vz-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.vz-form .full{grid-column:1/-1}
+.vz-form label.f{display:grid;gap:6px;font-weight:600}
+.vz-form input[type=text],.vz-form input[type=tel],.vz-form input[type=email],.vz-form select,.vz-form textarea{font:inherit;font-size:1.1rem;padding:14px 16px;border:2px solid #C9CFC4;border-radius:14px;background:#fff;color:var(--ink);width:100%;min-height:54px}
+.vz-form textarea{min-height:110px}
+.vz-form input:focus,.vz-form select:focus,.vz-form textarea:focus{outline:none;border-color:var(--oak)}
+.vz-form [aria-invalid=true]{border-color:#E07A5F!important}
+.vz-form small{font-weight:500;color:var(--muted)}
+.vz-chips{display:flex;flex-wrap:wrap;gap:10px}
+.vz-chip input{position:absolute;opacity:0}
+.vz-chip span{display:inline-block;padding:11px 16px;border:2px solid #C9CFC4;border-radius:999px;font-weight:600;cursor:pointer}
+.vz-chip input:checked+span{border-color:var(--green);background:var(--green);color:#fff}
+.vz-drop{display:grid;place-items:center;text-align:center;gap:8px;border:2px dashed #B9C2B6;border-radius:18px;padding:26px;cursor:pointer;background:var(--cream)}
+.vz-drop strong{font-size:1.1rem}
+.vz-drop input{position:absolute;opacity:0;width:1px;height:1px}
+.vz-prev{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.vz-prev img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.vz-ok{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.vz-ok input{width:22px;height:22px;margin-top:2px;flex:none}
+.vz-go{min-height:60px;font-size:1.15rem;margin:0}
+.vz-msg{font-size:1.05rem}
+.vz-msg.ok{background:var(--sage);border-radius:14px;padding:16px 18px;font-weight:600;color:var(--green)}
+.vz-msg.err{color:#B3402A;font-weight:600}
+.vz-hp{position:absolute;left:-9999px}
+@media(max-width:900px){.vz-steps,.vz-form{grid-template-columns:1fr}}
+</style></head><body><header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="AXIS Rénovation, accueil"><svg viewBox="0 0 300 120" width="132" role="img" aria-label="AXIS Rénovation, rénovation d'intérieur">
+<path d="M126 30 L150 12 L174 30" fill="none" stroke="#1E3228" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="80" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-weight="600" font-size="52" letter-spacing="9" fill="#1E3228">AXIS</text>
+<line x1="108" y1="92" x2="192" y2="92" stroke="#B88A4A" stroke-width="2"/>
+<text x="150" y="110" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="600" font-size="9.5" letter-spacing="2.6" fill="#4A5A4F">RÉNOVATION D'INTÉRIEUR</text></svg></a>
+<button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">Menu<span></span></button>
+<nav aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li class="dd"><button type="button" class="ddb" aria-expanded="false">Nos métiers <span aria-hidden="true">▾</span></button><div class="mega"><div class="mg"><h4><a href="metiers.html#interieur">Rénovation intérieure</a></h4><ul><li><a href="renovation-complete.html">Rénovation complète</a></li><li><a href="cuisine.html">Cuisine</a></li><li><a href="salle-de-bain.html">Salle de bain</a></li><li><a href="sols.html">Rénovation des sols</a></li><li><a href="electricite.html">Électricité</a></li><li><a href="plomberie-chauffage.html">Plomberie et chauffage</a></li></ul></div><div class="mg"><h4><a href="metiers.html#exterieur">Extérieur et isolation</a></h4><ul><li><a href="extension.html">Extension et agrandissement</a></li><li><a href="ite-isolation-exterieure.html">ITE, isolation extérieure</a></li><li><a href="isolation-combles.html">Isolation des combles</a></li></ul></div><div class="mg"><h4><a href="metiers.html#energies">Énergies</a></h4><ul><li><a href="pompe-a-chaleur.html">Pompe à chaleur avec prime CEE</a></li><li><a href="photovoltaique.html">Panneaux photovoltaïques</a></li></ul></div><a class="all" href="metiers.html">Voir tous nos métiers →</a></div></li><li><a href="realisations.html">Réalisations</a></li><li><a href="aides-cee.html">Aides</a></li><li><a href="a-propos.html">À propos</a></li><li><a class="btn" href="contact.html">Devis gratuit</a></li></ul></nav>
+</div></header><div class="prog" aria-hidden="true"></div><main><section class="phead"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / Visualisez votre projet</p><h1 style="font-size:clamp(2.1rem,5vw,3.6rem)">Visualisez votre projet avant les travaux</h1><p class="lead">Envoyez-nous une photo de votre pièce. Nous vous préparons gratuitement une simulation de ce qu'elle pourrait devenir, puis nous en parlons ensemble.</p><ol class="vz-steps"><li><b>1</b><h3>Une photo de votre pièce</h3><p>Prise avec votre téléphone, en 30 secondes.</p></li><li><b>2</b><h3>Votre simulation</h3><p>Nous préparons une image de votre future pièce selon vos envies.</p></li><li><b>3</b><h3>On en parle</h3><p>Nous vous rappelons, venons voir sur place et vous remettons un devis détaillé.</p></li></ol><p class="vz-note">La simulation est une image créée par ordinateur, à titre indicatif : elle sert à imaginer le projet, pas à le reproduire à l'identique. Gratuit et sans engagement.</p></div></section>
+<section id="simulation"><div class="wrap" style="max-width:860px"><form class="vz-form" name="visualisation" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+<input type="hidden" name="form-name" value="visualisation">
+<p class="vz-hp"><label>Ne pas remplir <input name="bot-field"></label></p>
+<label class="f">Votre projet<select name="projet" required><option>Cuisine</option><option>Salle de bain</option><option>Séjour / salon</option><option>Chambre</option><option>Rénovation complète</option><option>Sols</option><option>Façade (ITE)</option><option>Extension</option><option>Autre</option></select></label>
+<div class="f"><span style="font-weight:600">Style souhaité</span><div class="vz-chips"><label class="vz-chip"><input type="radio" name="style" value="Moderne et épuré"><span>Moderne et épuré</span></label><label class="vz-chip"><input type="radio" name="style" value="Bois et chaleureux"><span>Bois et chaleureux</span></label><label class="vz-chip"><input type="radio" name="style" value="Classique / ancien"><span>Classique / ancien</span></label><label class="vz-chip"><input type="radio" name="style" value="Je ne sais pas encore" checked><span>Je ne sais pas encore</span></label></div></div>
+<div class="full"><label class="vz-drop" for="vz-photo"><strong>Ajouter une photo de votre pièce</strong><span>Prenez la pièce en entier, de jour, depuis l'entrée. Jusqu'à 2 photos.</span><span class="btn" style="margin:6px 0 0">Choisir une photo</span>
+<input id="vz-photo" type="file" name="photo" accept="image/*" required></label>
+<input id="vz-photo2" type="file" name="photo2" accept="image/*" hidden>
+<div class="vz-prev" aria-live="polite"></div></div>
+<label class="f full">Vos envies <small>(facultatif)</small><textarea name="envies" placeholder="Ex. : cuisine ouverte, façades blanches, plan de travail bois, garder le carrelage…"></textarea></label>
+<label class="f">Nom<input type="text" name="nom" autocomplete="family-name" required></label>
+<label class="f">Prénom<input type="text" name="prenom" autocomplete="given-name" required></label>
+<label class="f">Téléphone<input type="tel" name="telephone" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></label>
+<label class="f">Ville<input type="text" name="ville" autocomplete="address-level2" placeholder="Ex. : Vienne" required></label>
+<label class="f full">Email <small>(facultatif, pour recevoir la simulation)</small><input type="email" name="email" autocomplete="email"></label>
+<label class="vz-ok full"><input type="checkbox" name="accord" value="oui" required><span>J'accepte qu'AXIS Rénovation utilise ma photo uniquement pour préparer ma simulation et me recontacte au sujet de mon projet. Mes données ne sont ni revendues ni transmises.</span></label>
+<button type="submit" class="btn oak vz-go full">Recevoir ma simulation gratuite</button>
+<p class="vz-msg full" role="status" aria-live="polite"></p>
+</form></div></section>
+<section class="sage"><div class="wrap"><div class="commit stag seq">
+<div class="rv"><span class="n2">01</span><h3>Devis détaillé et signé</h3><p>Chaque poste est décrit et chiffré. Aucun supplément sans votre accord écrit.</p></div>
+<div class="rv"><span class="n2">02</span><h3>Tout est réalisé par des professionnels qualifiés</h3><p>Par des professionnels, avec les documents de conformité remis à la fin.</p></div>
+<div class="rv"><span class="n2">03</span><h3>Suivi, et joignables 7 jours sur 7</h3><p>Suivi et SAV même après la remise des clés, et joignables 7 jours sur 7.</p></div></div></div></section>
+
+<section><div class="wrap"><p class="eyebrow">Nos autres métiers</p><ul class="chips" style="margin-top:14px"><li><a class="chip" href="cuisine.html">Cuisine</a></li><li><a class="chip" href="salle-de-bain.html">Salle de bain</a></li><li><a class="chip" href="sols.html">Rénovation des sols</a></li><li><a class="chip" href="electricite.html">Électricité</a></li><li><a class="chip" href="plomberie-chauffage.html">Plomberie et chauffage</a></li><li><a class="chip" href="extension.html">Extension et agrandissement</a></li><li><a class="chip" href="ite-isolation-exterieure.html">ITE, isolation extérieure</a></li><li><a class="chip" href="isolation-combles.html">Isolation des combles</a></li><li><a class="chip" href="pompe-a-chaleur.html">Pompe à chaleur avec prime CEE</a></li><li><a class="chip" href="photovoltaique.html">Panneaux photovoltaïques</a></li></ul></div></section></main><footer><div class="wrap"><div class="cols">
+<div><a class="brand" href="index.html"><svg viewBox="0 0 300 120" width="150" role="img" aria-label="AXIS Rénovation, rénovation d'intérieur">
+<path d="M126 30 L150 12 L174 30" fill="none" stroke="#F6F3EC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="80" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-weight="600" font-size="52" letter-spacing="9" fill="#F6F3EC">AXIS</text>
+<line x1="108" y1="92" x2="192" y2="92" stroke="#B88A4A" stroke-width="2"/>
+<text x="150" y="110" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="600" font-size="9.5" letter-spacing="2.6" fill="#B7C2BA">RÉNOVATION D'INTÉRIEUR</text></svg></a><p style="margin-top:14px">Votre projet entre de bonnes mains. Nous nous occupons de tout.</p></div>
+<div><h4>Nos métiers</h4><ul><li><a href="renovation-complete.html">Rénovation complète</a></li><li><a href="extension.html">Extension et agrandissement</a></li><li><a href="ite-isolation-exterieure.html">ITE, isolation extérieure</a></li><li><a href="isolation-combles.html">Isolation des combles</a></li><li><a href="pompe-a-chaleur.html">Pompe à chaleur avec prime CEE</a></li><li><a href="photovoltaique.html">Panneaux photovoltaïques</a></li><li><a href="metiers.html">Tous nos métiers</a></li></ul></div>
+<div><h4>L'entreprise</h4><ul><li><a href="a-propos.html">À propos</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="visualisez-votre-projet.html">Visualisez votre projet</a></li><li><a href="aides-cee.html">Aides et financement</a></li><li><a href="zone-intervention.html">Zone d'intervention</a></li><li><a href="contact.html">Contact et devis</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+<div><h4>Nous joindre</h4><ul><li><a href="tel:+33651963788">06 51 96 37 88</a></li><li><a href="https://wa.me/33651963788" target="_blank" rel="noopener">WhatsApp</a></li><li>axis.energie.contact@gmail.com</li><li>Lundi au samedi, 8h à 18h</li><li>Lyon, Isère, Rhône</li></ul></div>
+</div><p class="legal">© <span id="year">2026</span> AXIS Rénovation, entreprise individuelle. SIREN 883 240 244. TVA non applicable, art. 293 B du CGI. Chasse-sur-Rhône (38670).</p></div></footer><div class="sticky" id="sticky"><a class="btn oak" href="#simulation">Décrire mon projet <small>30 s</small></a><a class="btn ghost wa" href="https://wa.me/33651963788" target="_blank" rel="noopener">WhatsApp</a></div><script src="script.js"></script><script>
+(function(){var f=document.querySelector('.vz-form');if(!f)return;var p1=f.querySelector('#vz-photo'),p2=f.querySelector('#vz-photo2'),pv=f.querySelector('.vz-prev'),m=f.querySelector('.vz-msg'),b=f.querySelector('.vz-go'),files=[];
+function shrink(file){return new Promise(function(res){if(!file||!/^image\//.test(file.type)){res(file);return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1800,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(bl){res(bl?new File([bl],(file.name||'photo').replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file)},'image/jpeg',.82)};im.onerror=function(){res(file)};im.src=r.result};r.readAsDataURL(file)})}
+function show(){pv.innerHTML='';files.forEach(function(x){var i=document.createElement('img');i.alt='Photo envoyée';i.src=URL.createObjectURL(x);pv.appendChild(i)});var d=f.querySelector('.vz-drop strong');d.textContent=files.length?(files.length+' photo'+(files.length>1?'s':'')+' ajoutée'+(files.length>1?'s':'')+(files.length<2?' — vous pouvez en ajouter une 2e':'')):'Ajouter une photo de votre pièce'}
+p1.addEventListener('change',function(){var x=p1.files[0];if(!x)return;if(files.length>=2)files=[];files.push(x);p1.value='';show()});
+f.addEventListener('submit',function(ev){ev.preventDefault();m.className='vz-msg full';var ok=true;['nom','prenom','ville'].forEach(function(n){var el=f[n];el.removeAttribute('aria-invalid');if(!el.value.trim()){el.setAttribute('aria-invalid','true');ok=false}});var t=f.telephone;t.removeAttribute('aria-invalid');if(t.value.replace(/\D/g,'').length<10){t.setAttribute('aria-invalid','true');ok=false}
+if(!files.length){ok=false;f.querySelector('.vz-drop').style.borderColor='#E07A5F'}if(!f.accord.checked)ok=false;
+if(!ok){m.className='vz-msg err full';m.textContent='Merci d\'ajouter une photo, de remplir nom, prénom, téléphone et ville, et de cocher l\'accord.';return}
+if(f['bot-field'].value)return;b.disabled=true;b.textContent='Envoi en cours…';
+Promise.all(files.map(shrink)).then(function(sm){var fd=new FormData();['form-name','projet','envies','nom','prenom','telephone','ville','email'].forEach(function(n){fd.append(n,f[n].value)});fd.append('style',(f.querySelector('input[name=style]:checked')||{}).value||'');fd.append('accord','oui');fd.append('photo',sm[0]);if(sm[1])fd.append('photo2',sm[1]);
+var nf=fetch('/',{method:'POST',body:fd}).then(function(r){return r.ok}).catch(function(){return false});
+var resume='VISUALISATION - '+f.nom.value.trim().toUpperCase()+' '+f.prenom.value.trim()+' - '+f.ville.value.trim()+' - '+f.telephone.value.trim()+' ('+f.projet.value+')';
+var wf=fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'fa22ba99-3326-4726-bbdf-8ef8ce21c6e9',subject:resume,from_name:'Site AXIS Rénovation',nom:f.nom.value,prenom:f.prenom.value,telephone:f.telephone.value,ville:f.ville.value,email:f.email.value,projet:f.projet.value,style:(f.querySelector('input[name=style]:checked')||{}).value,envies:f.envies.value,photos:'Voir les photos dans Netlify > Forms > visualisation',botcheck:''})}).then(function(r){return r.ok}).catch(function(){return false});
+return Promise.all([nf,wf])}).then(function(r){if(r[0]||r[1]){[].forEach.call(f.querySelectorAll('label,.vz-go,.full>.vz-drop,.vz-prev,div.f,.vz-chips'),function(x){x.style.display='none'});m.className='vz-msg ok full';m.textContent='Merci '+f.prenom.value.trim()+' ! Votre demande est bien reçue. Nous préparons votre simulation et vous rappelons rapidement.'+(r[0]?'':' Pour nous envoyer la photo, vous pouvez aussi l\'envoyer sur WhatsApp au 06 51 96 37 88.')}else{throw 0}}).catch(function(){b.disabled=false;b.textContent='Recevoir ma simulation gratuite';m.className='vz-msg err full';m.textContent='Petit souci d\'envoi. Envoyez-nous votre photo sur WhatsApp au 06 51 96 37 88.'})})})();
+</script></body></html>
