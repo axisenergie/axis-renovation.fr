@@ -100,16 +100,74 @@ for slug, nom, a, dep, vois, logt, spec in V:
     open(path + ".html", "w", encoding="utf-8").write(s)
 
 # Page hub « Zone d'intervention »
-groups = [("Lyon et Métropole de Lyon", ["lyon", "villeurbanne", "venissieux", "saint-fons", "saint-priest", "oullins", "saint-genis-laval"]),
-          ("Sud et Ouest lyonnais", ["brignais", "grigny", "givors"]),
-          ("Isère", ["chasse-sur-rhone", "vienne", "bourgoin-jallieu", "villefontaine"])]
-cols = "".join(f'<div class="box rv"><h3>{g}</h3><ul class="check" style="margin-top:12px">' + "".join(f'<li><a href="renovation-{v}.html">Rénovation {BY[v][2]}</a></li>' for v in vs) + "</ul></div>" for g, vs in groups)
+GEO = {"lyon": (4.835, 45.764), "villeurbanne": (4.880, 45.771), "venissieux": (4.886, 45.697), "saint-fons": (4.857, 45.708),
+       "saint-priest": (4.940, 45.696), "oullins": (4.807, 45.714), "saint-genis-laval": (4.793, 45.695), "brignais": (4.754, 45.674),
+       "grigny": (4.790, 45.609), "givors": (4.769, 45.590), "chasse-sur-rhone": (4.800, 45.579), "vienne": (4.874, 45.525),
+       "bourgoin-jallieu": (5.274, 45.586), "villefontaine": (5.150, 45.613)}
+LBL = {"lyon": (-10, -12, "end"), "villeurbanne": (10, -10, "start"), "venissieux": (10, 4, "start"), "saint-priest": (10, 4, "start"),
+       "oullins": (-10, 2, "end"), "brignais": (-10, 4, "end"), "givors": (-10, 4, "end"), "vienne": (10, 5, "start"),
+       "villefontaine": (0, -12, "middle"), "bourgoin-jallieu": (0, -12, "middle")}
+X = lambda lon: round(40 + (lon - 4.70) * 780, 1)
+Y = lambda lat: round(30 + (45.80 - lat) * 1250, 1)
+river = [(4.832, 45.80), (4.835, 45.76), (4.842, 45.73), (4.822, 45.70), (4.800, 45.655), (4.785, 45.615), (4.775, 45.590), (4.800, 45.570), (4.850, 45.545), (4.872, 45.520), (4.860, 45.50)]
+rp = "M" + " L".join(f"{X(a)} {Y(b)}" for a, b in river)
+dots = ""
+for k, (lo, la) in GEO.items():
+    x, y = X(lo), Y(la)
+    if k == "chasse-sur-rhone":
+        dots += (f'<a href="renovation-{k}.html"><circle cx="{x}" cy="{y}" r="17" fill="#B88A4A" opacity=".18"/><circle cx="{x}" cy="{y}" r="7.5" fill="#1E3228" stroke="#B88A4A" stroke-width="3"/>'
+                 f'<text x="{x+16}" y="{y+18}" class="zl zh">Chasse-sur-Rhône</text><text x="{x+16}" y="{y+33}" class="zs">Notre siège</text></a>')
+        continue
+    dots += f'<a href="renovation-{k}.html"><circle cx="{x}" cy="{y}" r="5" fill="#fff" stroke="#1E3228" stroke-width="2.2"/>'
+    if k in LBL:
+        dx, dy, an = LBL[k]; dots += f'<text x="{x+dx}" y="{y+dy}" text-anchor="{an}" class="zl">{BY[k][1]}</text>'
+    dots += "</a>"
+MAP = (f'<svg viewBox="0 0 520 400" role="img" aria-label="Carte de notre zone d\'intervention entre Lyon, Vienne et le Nord-Isère" class="zmap">'
+       f'<rect width="520" height="400" rx="22" fill="#E9EEE6"/>'
+       f'<path d="{rp}" fill="none" stroke="#9DB7C4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>'
+       f'<text x="{X(4.856)}" y="{Y(45.735)}" class="zr" transform="rotate(80 {X(4.856)} {Y(45.735)})">Rhône</text>'
+       f'<text x="36" y="372" class="zd">RHÔNE (69)</text><text x="484" y="372" text-anchor="end" class="zd">ISÈRE (38)</text>{dots}</svg>')
+groups = [("Lyon et sa métropole", "Appartements anciens, copropriétés, maisons de ville.", ["lyon", "villeurbanne", "venissieux", "saint-fons", "saint-priest", "oullins", "saint-genis-laval"]),
+          ("Sud et Ouest lyonnais", "Maisons individuelles, agrandissements, isolation.", ["brignais", "grigny", "givors"]),
+          ("Isère", "Notre base, de la vallée du Rhône au Nord-Isère.", ["chasse-sur-rhone", "vienne", "bourgoin-jallieu", "villefontaine"])]
+DEPN = {"Rhône": "69", "Isère": "38"}
+cards = ""
+for g, txt, vs in groups:
+    tiles = "".join(f'<a class="ztile" href="renovation-{v}.html"><span>{BY[v][1]}</span><small>{DEPN[BY[v][3]]}</small><i aria-hidden="true">→</i></a>' for v in vs)
+    cards += f'<div class="zcard rv"><div class="zhead"><h3>{g}</h3><p>{txt}</p><span class="zn">{len(vs)} communes</span></div><div class="ztiles">{tiles}</div></div>'
+CSS = ("<style>.zintro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}"
+       ".zmap{width:100%;height:auto;display:block}.zmap a{cursor:pointer}.zmap a:hover circle{fill:#B88A4A}"
+       ".zl{font:600 13px Figtree,Arial,sans-serif;fill:#1B2620}.zh{font-size:14px;font-weight:700}.zs{font:12px Figtree,Arial,sans-serif;fill:#8A5A2B}"
+       ".zr{font:italic 12px Figtree,Arial,sans-serif;fill:#6E8E9C;letter-spacing:.1em}.zd{font:700 11px Figtree,Arial,sans-serif;fill:#55645A;letter-spacing:.14em}"
+       ".zpts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}.zpts li{display:flex;gap:14px;align-items:flex-start}"
+       ".zpts b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.85rem}"
+       ".zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}"
+       ".zcard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(30,50,40,.45)}"
+       ".zhead{background:var(--green);color:#fff;padding:26px 26px 22px;position:relative}.zhead h3{font-size:1.35rem}.zhead p{color:#C9D3CB;margin-top:6px;font-size:.95rem}"
+       ".zn{display:inline-block;margin-top:14px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--oak)}"
+       ".ztiles{padding:14px;display:grid;gap:8px}"
+       ".ztile{display:flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:600;transition:border-color .2s,background .2s,transform .2s}"
+       ".ztile span{flex:1}.ztile small{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-weight:700}"
+       ".ztile i{font-style:normal;color:var(--oak-d);transition:transform .2s}.ztile:hover{border-color:var(--oak);background:var(--cream)}.ztile:hover i{transform:translateX(4px)}"
+       ".zcta{margin-top:40px;background:var(--cream);border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}"
+       ".zcta .btn{margin:0}"
+       "@media(max-width:900px){.zintro,.zgrid{grid-template-columns:1fr}}</style>")
 s = head(TPL, "Zone d'intervention : Lyon, Rhône et Isère | AXIS Rénovation",
          "AXIS Rénovation intervient à Lyon, dans le Rhône et en Isère : Vienne, Givors, Villeurbanne, Bourgoin-Jallieu et alentours. Devis gratuit et sans engagement.", "zone-intervention")
+s = s.replace("</head>", CSS + "</head>", 1)
 body = ('<main><section class="phead"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / Zone d\'intervention</p>'
         '<h1 style="font-size:clamp(2.1rem,5vw,3.6rem)">Notre zone d\'intervention</h1>'
-        '<p class="lead">Installés à Chasse-sur-Rhône, nous intervenons à Lyon, dans le Rhône et en Isère. Votre commune n\'est pas dans la liste ? Décrivez votre projet, nous vous répondons.</p></div></section>\n'
-        f'<section><div class="wrap"><div class="commit">{cols}</div></div></section>\n'
+        '<p class="lead">De Lyon au Nord-Isère, en passant par la vallée du Rhône : nous venons chez vous, visitons le logement et vous remettons un devis détaillé, gratuitement.</p></div></section>\n'
+        f'<section><div class="wrap zintro"><div class="rv">{MAP}</div><div class="rv"><span class="eyebrow">Installés à Chasse-sur-Rhône</span>'
+        '<h2 style="margin:14px 0 10px;font-size:clamp(2rem,3.6vw,2.8rem)">Entre Lyon et Vienne, au cœur de la vallée du Rhône</h2>'
+        '<p class="lead" style="font-size:1.08rem">Notre siège est idéalement placé pour intervenir rapidement dans le Rhône comme en Isère.</p>'
+        '<ul class="zpts"><li><b>1</b><span><strong>Visite gratuite</strong> dans toute la zone, avant tout devis.</span></li>'
+        '<li><b>2</b><span><strong>Un seul interlocuteur</strong> du premier rendez-vous à la remise des clés.</span></li>'
+        '<li><b>3</b><span><strong>Joignables 7 jours sur 7</strong>, même après la fin du chantier.</span></li></ul></div></div></section>\n'
+        f'<section class="sage"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Les communes</span><h2>Choisissez votre commune</h2></div>'
+        f'<div class="zgrid">{cards}</div>'
+        '<div class="zcta rv"><div><h3>Votre commune n\'est pas dans la liste ?</h3><p style="color:var(--muted);margin-top:6px">Nous intervenons aussi dans les communes voisines. Décrivez votre projet, nous vous répondons.</p></div>'
+        '<a class="btn" href="#projet">Décrire mon projet</a></div></div></section>\n'
         + main_tail.replace("Décrivez votre projet : rénovation complète", "Décrivez votre projet") + "</main>")
 s = s[:s.find("<main>")] + body + s[s.find("</main>") + 7:]
 open("zone-intervention.html", "w", encoding="utf-8").write(s)
