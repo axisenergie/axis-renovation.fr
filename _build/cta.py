@@ -36,22 +36,22 @@ for f in sorted(glob.glob("*.html")):
 
 CSS = """
 /* rappel-cta */
-.rappel{background:var(--green);color:#fff;padding-block:clamp(44px,6vw,76px)}
-.rappel .eyebrow{color:var(--oak)}
+.rappel{background:var(--cream);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:clamp(44px,6vw,76px)}
+.rappel .eyebrow{color:var(--oak-d)}
 .rp-in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
-.rappel h2{color:#fff;margin:10px 0 12px}
-.rp-sub{font-size:1.15rem;color:#D5DED7;max-width:46ch}
+.rappel h2{color:var(--ink);margin:10px 0 12px}
+.rp-sub{font-size:1.15rem;color:var(--muted);max-width:46ch}
 .rp-form{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
-.rp-form label{display:grid;gap:6px;font-weight:600;font-size:1rem;color:#fff}
-.rp-form input{font:inherit;font-size:1.15rem;padding:15px 16px;border-radius:14px;border:2px solid transparent;background:#fff;color:var(--ink);min-height:56px;width:100%}
+.rp-form label{display:grid;gap:6px;font-weight:600;font-size:1rem;color:var(--ink)}
+.rp-form input{font:inherit;font-size:1.15rem;padding:15px 16px;border-radius:14px;border:2px solid #C9CFC4;background:#fff;color:var(--ink);min-height:56px;width:100%}
 .rp-form input:focus{outline:none;border-color:var(--oak)}
 .rp-form input[aria-invalid=true]{border-color:#E07A5F}
 .rp-go{grid-column:1/-1;font-size:1.15rem;min-height:60px;margin:0}
 .rp-hp{position:absolute;left:-9999px}
 .rp-msg{grid-column:1/-1;font-size:1.05rem;min-height:1.2em}
-.rp-msg.ok{background:#fff;color:var(--green);border-radius:14px;padding:16px 18px;font-weight:600}
-.rp-msg.err{color:#F2B8A8}
-.rp-r{display:grid;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:clamp(20px,3vw,30px)}
+.rp-msg.ok{background:var(--sage);color:var(--green);border-radius:14px;padding:16px 18px;font-weight:600}
+.rp-msg.err{color:#B3402A;font-weight:600}
+.rp-r{display:grid;gap:14px;background:var(--green);color:#fff;border:0;border-radius:22px;padding:clamp(20px,3vw,30px)}
 .rp-or{font-weight:700;font-size:1.1rem}
 .rp-big{display:flex;align-items:center;gap:16px;background:#fff;color:var(--ink);text-decoration:none;border-radius:16px;padding:16px 18px;font-size:1.35rem;font-weight:700;transition:transform .2s}
 .rp-big small{display:block;font-size:.85rem;font-weight:600;color:var(--muted)}
@@ -63,8 +63,9 @@ CSS = """
 @media(max-width:900px){.rp-in{grid-template-columns:1fr}.rp-form{grid-template-columns:1fr}}
 """
 c = open("style.css", encoding="utf-8").read()
-if "/* rappel-cta */" not in c:
-    with open("style.css", "a", encoding="utf-8") as fh: fh.write(CSS)
+k = c.find("\n/* rappel-cta */")
+if k >= 0: c = c[:k]
+with open("style.css", "w", encoding="utf-8") as fh: fh.write(c + CSS)
 
 JS = r"""
 /* rappel-cta */
