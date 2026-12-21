@@ -122,6 +122,19 @@ for f in glob.glob("*.html"):
         t = t.replace('<li><a href="contact.html">Contact et devis</a></li>', LNK + '<li><a href="contact.html">Contact et devis</a></li>', 1)
         open(f, "w", encoding="utf-8").write(t)
 
+
+# Décennale : mention « à jour », sans numéro de contrat (détails sur devis et factures)
+REPL = {
+ "Nos travaux sont couverts conformément à la loi. L'attestation vous est remise avec le devis. ":
+ "Assurance décennale à jour. Chaque corps de métier est réalisé par un professionnel assuré pour son activité, et les attestations vous sont remises avec le devis. ",
+ "<h3>Assurance décennale</h3><p style=\"margin:10px 0 24px;color:var(--muted)\">L'assureur,":
+ "<h3>Assurance décennale</h3><p style=\"margin:10px 0 24px;color:var(--muted)\">Assurance décennale à jour. L'assureur,",
+}
+for f in glob.glob("*.html"):
+    t = open(f, encoding="utf-8").read(); t2 = t
+    for a, b in REPL.items(): t2 = t2.replace(a, b)
+    if t2 != t: open(f, "w", encoding="utf-8").write(t2)
+
 # Plan du site
 pages = sorted(glob.glob("*.html"))
 urls = [DOM] + [DOM + p[:-5] for p in pages if p != "index.html"]
