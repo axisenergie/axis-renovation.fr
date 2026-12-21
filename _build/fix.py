@@ -76,7 +76,7 @@ def fix(s, f):
         s = s.replace("</title>", "</title>" + head, 1)
     # 6. Titre principal de l'accueil avec mots-clés et villes
     if f == "index.html":
-        s = s.replace("Votre projet, <em>entre de bonnes mains.</em>", "Votre rénovation d'intérieur <em>entre de bonnes mains</em>, à Lyon et en Isère.")
+        s = s.replace("Votre projet, <em>entre de bonnes mains.</em>", "Votre rénovation d'intérieur <em>à Lyon et en Isère.</em>")
     # 7. Balises d'en-tête dans <head> (et non dans <body>)
     if "</head><body>" in s.split("<title>")[0]:
         pre, post = s.split("<title>", 1)
