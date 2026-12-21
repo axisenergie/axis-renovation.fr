@@ -104,9 +104,9 @@ GEO = {"lyon": (4.835, 45.764), "villeurbanne": (4.880, 45.771), "venissieux": (
        "saint-priest": (4.940, 45.696), "oullins": (4.807, 45.714), "saint-genis-laval": (4.793, 45.695), "brignais": (4.754, 45.674),
        "grigny": (4.790, 45.609), "givors": (4.769, 45.590), "chasse-sur-rhone": (4.800, 45.579), "vienne": (4.874, 45.525),
        "bourgoin-jallieu": (5.274, 45.586), "villefontaine": (5.150, 45.613)}
-LBL = {"lyon": (-10, -12, "end"), "villeurbanne": (10, -10, "start"), "venissieux": (10, 4, "start"), "saint-priest": (10, 4, "start"),
+LBL = {"lyon": (-10, -12, "end"), "villeurbanne": (10, -10, "start"), "venissieux": (0, 19, "middle"), "saint-priest": (10, 5, "start"),
        "oullins": (-10, 2, "end"), "brignais": (-10, 4, "end"), "givors": (-10, 4, "end"), "vienne": (10, 5, "start"),
-       "villefontaine": (0, -12, "middle"), "bourgoin-jallieu": (0, -12, "middle")}
+       "villefontaine": (0, -12, "middle"), "bourgoin-jallieu": (6, -12, "end")}
 X = lambda lon: round(40 + (lon - 4.70) * 780, 1)
 Y = lambda lat: round(30 + (45.80 - lat) * 1250, 1)
 river = [(4.832, 45.80), (4.835, 45.76), (4.842, 45.73), (4.822, 45.70), (4.800, 45.655), (4.785, 45.615), (4.775, 45.590), (4.800, 45.570), (4.850, 45.545), (4.872, 45.520), (4.860, 45.50)]
