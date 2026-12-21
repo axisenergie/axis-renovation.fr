@@ -193,6 +193,22 @@ for f in glob.glob("*.html"):
     for a, b in REPL.items(): t2 = t2.replace(a, b)
     if t2 != t: open(f, "w", encoding="utf-8").write(t2)
 
+# « Garantis au-delà de la décennale » -> suivi et SAV (promesse non tenable légalement)
+REPL2 = {
+ "</svg> Garantis au-delà de la décennale</li>": "</svg> Suivi et SAV après la remise des clés</li>",
+ "<b>Garantis au-delà de la décennale.</b> Nos chantiers sont garantis au-delà de ce que la loi impose.":
+ "<b>Suivi et SAV après le chantier.</b> Une question ou un réglage après les travaux : nous revenons vers vous.",
+ "<h3>Garantis au-delà de la décennale</h3><p>Nos chantiers restent garantis au-delà de la garantie légale. <span class=\"tag\">Durée et conditions précisées dans le devis</span>":
+ "<h3>Suivi et SAV même après la remise des clés</h3><p>Nous ne disparaissons pas une fois le chantier terminé : un souci, un réglage, une question, nous revenons vers vous.",
+ "<h3>Garantis, et joignables 7 jours sur 7</h3>": "<h3>Suivi, et joignables 7 jours sur 7</h3>",
+ "Garantis au-delà de la décennale, et joignables 7 jours sur 7, même après la remise des clés.":
+ "Suivi et SAV même après la remise des clés, et joignables 7 jours sur 7.",
+}
+for f in glob.glob("*.html"):
+    t = open(f, encoding="utf-8").read(); t2 = t
+    for a, b in REPL2.items(): t2 = t2.replace(a, b)
+    if t2 != t: open(f, "w", encoding="utf-8").write(t2)
+
 # Plan du site
 pages = sorted(glob.glob("*.html"))
 urls = [DOM] + [DOM + p[:-5] for p in pages if p != "index.html"]
