@@ -17,9 +17,9 @@ def block(sujet):
             '<button type="submit" class="btn oak rp-go">Être rappelé gratuitement</button>'
             '<p class="rp-msg" role="status" aria-live="polite"></p></form></div>'
             '<div class="rp-r"><p class="rp-or">Vous préférez nous joindre directement ?</p>'
-            '<a class="rp-big" href="tel:+33651963788"><span class="rp-ic" aria-hidden="true">📞</span><span><small>Appelez-nous</small>06 51 96 37 88</span></a>'
-            '<a class="rp-big rp-wa" href="https://wa.me/33651963788" target="_blank" rel="noopener"><span class="rp-ic" aria-hidden="true">💬</span><span><small>Écrivez-nous sur</small>WhatsApp</span></a>'
-            '<a class="rp-big rp-write" href="#projet"><span class="rp-ic" aria-hidden="true">✍️</span><span><small>Pas envie d\'être appelé ?</small>Décrire mon projet par écrit<em>En 30 secondes, nous vous répondons par le moyen de votre choix.</em></span></a>'
+            '<a class="rp-big" href="tel:+33651963788"><span class="rp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Appelez-nous</small>06 51 96 37 88</span></a>'
+            '<a class="rp-big rp-wa" href="https://wa.me/33651963788" target="_blank" rel="noopener"><span class="rp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/></svg></span><span><small>Écrivez-nous sur</small>WhatsApp</span></a>'
+            '<a class="rp-big rp-write" href="#projet"><span class="rp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span><small>Vous préférez écrire ?</small>Décrire mon projet en détail<em>Formulaire guidé en 30 secondes. Nous revenons vers vous rapidement.</em></span><b class="rp-arr" aria-hidden="true">→</b></a>'
             '<p class="rp-h">Du lundi au samedi, de 8h à 18h</p></div></div></div></section>')
 
 n = 0
@@ -59,9 +59,9 @@ CSS = """
 .rp-big{display:flex;align-items:center;gap:16px;background:#fff;color:var(--ink);text-decoration:none;border-radius:16px;padding:16px 18px;font-size:1.35rem;font-weight:700;transition:transform .2s}
 .rp-big small{display:block;font-size:.85rem;font-weight:600;color:var(--muted)}
 .rp-big:hover{transform:translateY(-2px)}
-.rp-ic{width:48px;height:48px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-size:1.4rem;flex:none}
-.rp-wa .rp-ic{background:#DDF3E4}
-.rp-write{background:var(--oak);color:#1B1408;border:2px solid var(--oak);margin-top:6px}.rp-write small{color:#4A3415}.rp-write .rp-ic{background:#F3E6D2}.rp-write em{display:block;font-style:normal;font-weight:500;font-size:.92rem;color:#3A2A12;margin-top:4px;line-height:1.35}
+.rp-ic{width:46px;height:46px;border-radius:50%;background:var(--sage);color:var(--green);display:grid;place-items:center;flex:none}
+.rp-wa .rp-ic{background:#E3F1E6;color:#1E7A45}
+.rp-write{background:var(--oak);color:#1B1408;border:2px solid var(--oak);margin-top:6px}.rp-write small{color:#4A3415}.rp-write .rp-ic{background:#F6EBDB;color:var(--oak-d)}.rp-arr{margin-left:auto;font-size:1.3rem;color:#4A3415;transition:transform .2s}.rp-write:hover .rp-arr{transform:translateX(4px)}.rp-write em{display:block;font-style:normal;font-weight:500;font-size:.92rem;color:#3A2A12;margin-top:4px;line-height:1.35}
 .rp-h{color:#B7C2BA;font-size:.95rem}
 @media(max-width:900px){.rp-in{grid-template-columns:1fr}.rp-form{grid-template-columns:1fr}}
 """
