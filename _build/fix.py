@@ -60,10 +60,11 @@ def fix(s, f):
             f'\n<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">'
             f'\n<meta property="og:site_name" content="AXIS Rénovation"><meta property="og:url" content="{url}">'
             f'\n<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
-            f'\n<meta property="og:image" content="{DOM}img/piece-apres.jpg">')
+            f'\n<meta property="og:image" content="{DOM}img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'\n<meta name="twitter:card" content="summary_large_image">')
     if f == "index.html":
         ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": DOM + "#entreprise",
-              "name": "AXIS Rénovation", "url": DOM, "image": DOM + "img/piece-apres.jpg",
+              "name": "AXIS Rénovation", "url": DOM, "image": DOM + "img/partage.jpg",
               "telephone": "+33651963788", "email": "axis.energie.contact@gmail.com",
               "address": {"@type": "PostalAddress", "streetAddress": "3 Rue Manouk Kouzoubachian", "postalCode": "38670", "addressLocality": "Chasse-sur-Rhône", "addressCountry": "FR"},
               "areaServed": ["Lyon", "Vienne", "Chasse-sur-Rhône", "Givors", "Isère", "Rhône"],
