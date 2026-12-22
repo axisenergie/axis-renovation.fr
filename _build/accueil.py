@@ -78,9 +78,9 @@ def main():
            f'<div class="rz-portrait">{portrait}</div>'
            '<div><span class="eyebrow">Votre interlocuteur</span>'
            '<h2>Un seul interlocuteur, du premier appel à la remise des clés</h2>'
-           '<p class="lead">« Je m\'appelle Yannis. C\'est moi qui vous rappelle, qui viens voir votre logement et qui suis votre chantier chaque semaine. '
-           'Vous avez mon numéro direct : si vous avez une question, vous m\'appelez, tout simplement. »</p>'
-           '<p class="rz-sign">Yannis, dirigeant d\'Axis Rénovation</p>'
+           '<p class="lead">Vous n\'avez pas besoin de vous y connaître en travaux. Un interlocuteur unique vous conseille, organise chaque étape et coordonne tous les corps de métier. '
+           'Il vous tient informé tout au long du chantier et reste joignable jusqu\'à la remise des clés, et même après.</p>'
+           '<p class="rz-sign">Yannis Guessoum, dirigeant d\'Axis Rénovation</p>'
            '<div class="actions"><a class="btn oak" href="tel:+33651963788">06 51 96 37 88</a>'
            '<a class="btn ghost-d" href="#projet">Décrire mon projet</a></div></div></div></section>\n')
 
