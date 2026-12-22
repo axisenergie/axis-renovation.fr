@@ -4,7 +4,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public"
 DOM = sys.argv[1].rstrip("/") + "/" if len(sys.argv) > 1 else "https://__DOMAIN__/"
 
 TITLES = {
- "index.html": "Entreprise de rénovation à Lyon et en Isère | AXIS Rénovation",
+ "index.html": "Entreprise de rénovation et travaux à Lyon et en Isère | AXIS",
  "renovation-complete.html": "Rénovation complète de maison et d'appartement à Lyon et Vienne | AXIS Rénovation",
  "cuisine.html": "Rénovation de cuisine à Lyon, Vienne et en Isère | AXIS Rénovation",
  "salle-de-bain.html": "Rénovation de salle de bain à Lyon, Vienne et en Isère | AXIS Rénovation",
