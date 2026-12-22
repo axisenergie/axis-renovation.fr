@@ -28,10 +28,9 @@ A, B = "<!-- accueil-real -->", "<!-- /accueil-real -->"
 def card(f, t, v):
     path = os.path.join(ROOT, "img", "realisations", f)
     src = "img/realisations/" + f if not f.startswith("../") else "img/" + f[3:]
-    if os.path.exists(os.path.normpath(path)):
-        media = f'<img src="{src}" alt="{t} à {v}" loading="lazy">'
-    else:
-        media = f'<div class="rz-ph">Photo à venir<br><small>{t}</small></div>'
+    if not os.path.exists(os.path.normpath(path)):
+        return ""  # pas de case vide en ligne : la carte apparaît avec sa photo
+    media = f'<img src="{src}" alt="{t} à {v}" loading="lazy">'
     return (f'<figure class="rz-card rv">{media}'
             f'<figcaption><strong>{t}</strong><span>{v}</span></figcaption></figure>')
 
@@ -65,7 +64,7 @@ def main():
     if os.path.exists(p_path):
         portrait = f'<img src="img/{PORTRAIT}" alt="Yannis, dirigeant d\'Axis Rénovation, sur un chantier">'
     else:
-        portrait = '<div class="rz-ph rz-ph-round">Votre photo</div>'
+        portrait = ""
 
     galerie = ('<section class="rz"><div class="wrap"><div class="sec-head rv">'
                '<span class="eyebrow">Nos réalisations</span>'
@@ -74,8 +73,8 @@ def main():
                '<div class="rz-grid">' + "".join(card(*r) for r in REAL) + '</div>'
                '<p class="note">Photos de nos chantiers réels.</p></div></section>\n')
 
-    moi = ('<section class="rz-moi"><div class="wrap rz-moi-in rv">'
-           f'<div class="rz-portrait">{portrait}</div>'
+    pdiv = f'<div class="rz-portrait">{portrait}</div>' if portrait else ''
+    moi = ('<section class="rz-moi"><div class="wrap rz-moi-in rv">' + pdiv +
            '<div><span class="eyebrow">Votre interlocuteur</span>'
            '<h2>Un seul interlocuteur, du premier appel à la remise des clés</h2>'
            '<p class="lead">Vous n\'avez pas besoin de vous y connaître en travaux. Un interlocuteur unique vous conseille, organise chaque étape et coordonne tous les corps de métier. '
@@ -84,6 +83,11 @@ def main():
            '<div class="actions"><a class="btn oak" href="tel:+33651963788">06 51 96 37 88</a>'
            '<a class="btn ghost-d" href="#projet">Décrire mon projet</a></div></div></div></section>\n')
 
+    cards = [r for r in REAL if card(*r)]
+    if len(cards) < 3:
+        galerie = ""  # galerie affichée dès 3 vraies photos
+    if not portrait:
+        moi = moi.replace('class="wrap rz-moi-in rv"', 'class="wrap rz-moi-in rz-solo rv"')
     block = A + "\n" + galerie + ba + moi + B + "\n"
     # après le haut de page et son bandeau de confiance, avant les avis
     pos = h.index('<section class="reviews sage">')
@@ -103,6 +107,7 @@ def main():
 .rz-moi-in{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
 .rz-portrait img,.rz-ph-round{width:260px;height:260px;border-radius:50%;object-fit:cover;aspect-ratio:1}
 .rz-ph-round{background:#fff;border:2px dashed var(--line)}
+.rz-solo{grid-template-columns:1fr;max-width:820px}
 .rz-sign{font-weight:700;margin:6px 0 18px}
 .btn.ghost-d{border:2px solid var(--green);color:var(--green);background:transparent}
 @media (max-width:860px){.rz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rz-moi-in{grid-template-columns:1fr;justify-items:center;text-align:center}.rz-moi-in .actions{justify-content:center}.rz-portrait img,.rz-ph-round{width:180px;height:180px}}
