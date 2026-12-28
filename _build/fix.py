@@ -44,7 +44,8 @@ def fix(s, f):
     s = s.replace("Assureur : [à renseigner]. Contrat n° : [à renseigner]. Couverture géographique : [à renseigner].",
                   "L'assureur, le numéro de contrat et la couverture géographique figurent sur chaque devis et chaque facture.")
     s = s.replace("Médiateur : [à renseigner].", "Médiateur : en cours de désignation, ses coordonnées seront indiquées ici.")
-    s = s.replace("[à renseigner à la mise en ligne]", "Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis (netlify.com).")
+    s = s.replace("[à renseigner à la mise en ligne]", "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (cloudflare.com).")
+    s = s.replace("Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis (netlify.com).", "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (cloudflare.com).")
     # 4. Intro plus courte : le contenu apparaît presque tout de suite
     def d(m):
         v = float(m.group(1))
@@ -52,7 +53,7 @@ def fix(s, f):
     s = re.sub(r"--d:([0-9.]+)s", d, s)
     # 5. Balises SEO : canonical, Open Graph, données structurées
     url = DOM + ("" if f == "index.html" else f.replace(".html", ""))
-    s = re.sub(r'\n?<link rel="canonical"[^>]*>|\n?<meta property="og:[^>]*>|\n?<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
+    s = re.sub(r'\n?<link rel="canonical"[^>]*>|\n?<meta property="og:[^>]*>|\n?<meta name="twitter:card"[^>]*>|\n?<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
     title = re.search(r"<title>(.*?)</title>", s).group(1)
     desc_m = re.search(r'<meta name="description" content="([^"]*)"[^>]*>', s)
     desc = desc_m.group(1) if desc_m else ""
